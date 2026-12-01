@@ -38,7 +38,7 @@ SALIDA (débito) ${money(from.debit)} el ${from.date} — cuenta: ${from.bank_ac
 ENTRADA (crédito) ${money(to.credit)} el ${to.date} — cuenta: ${to.bank_account} — detalle: "${to.detail}"
 
 HISTORIAL RECIENTE DE AMBAS CUENTAS (para rastrear el origen):
-${(hist || []).map((h: any) => `${h.date} | ${h.bank_account} | ${h.detail} | -${money(h.debit)} +${money(h.credit)}`).join('\n')}`
+${(hist || []).map((h: any) => `${h.date} | ${h.bank_account} | ${h.detail} | -${money(h.debit)} +${money(h.credit)}`).join('\n')}
 
 Si el dinero entró primero a una cuenta como depósito externo y luego se movió, dilo claramente: ese es el depósito original y NO debe contarse como ingreso dos veces.`
 
